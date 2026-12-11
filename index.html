@@ -4,6 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="vyx-webview" content="1">
+<script>
+  (function () {
+    function callWebViewPhase() {
+      try {
+        if (typeof window.getWebViewPhase === "function") return window.getWebViewPhase();
+      } catch (e) {}
+      return null;
+    }
+    callWebViewPhase();
+    document.addEventListener("DOMContentLoaded", callWebViewPhase);
+    window.addEventListener("load", callWebViewPhase);
+    [250, 1000, 2500].forEach(function (ms) { setTimeout(callWebViewPhase, ms); });
+  })();
+</script>
 <title>Альбом «Прошлое Лето»</title>
 <style>
   :root {
