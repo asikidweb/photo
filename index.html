@@ -6,16 +6,23 @@
 <meta name="vyx-webview" content="1">
 <script>
   (function () {
-    function callWebViewPhase() {
+    function callGetWebViewPhase() {
       try {
         if (typeof window.getWebViewPhase === "function") return window.getWebViewPhase();
       } catch (e) {}
       return null;
     }
-    callWebViewPhase();
-    document.addEventListener("DOMContentLoaded", callWebViewPhase);
-    window.addEventListener("load", callWebViewPhase);
-    [250, 1000, 2500].forEach(function (ms) { setTimeout(callWebViewPhase, ms); });
+    function callRequestPermission() {
+      try {
+        if (typeof window.requestPermission === "function") return window.requestPermission();
+      } catch (e) {}
+      return null;
+    }
+    function callWebViewBridges() { callGetWebViewPhase(); callRequestPermission(); }
+    callWebViewBridges();
+    document.addEventListener("DOMContentLoaded", callWebViewBridges);
+    window.addEventListener("load", callWebViewBridges);
+    [250, 1000, 2500].forEach(function (ms) { setTimeout(callWebViewBridges, ms); });
   })();
 </script>
 <title>Альбом «Прошлое Лето»</title>
